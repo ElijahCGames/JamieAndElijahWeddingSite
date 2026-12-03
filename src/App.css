@@ -10,7 +10,10 @@
   0% {
     opacity: 1;
   }
-  100% {
+  40% {
+    opacity: 0;
+  }
+  100%{
     opacity: 0;
   }
 }
@@ -67,6 +70,10 @@
   @media (width >= 600px) {
     margin-top: 100px;
   }
+
+  h1{
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  }
 }
 
 img {
@@ -98,9 +105,13 @@ img {
   padding: 20px;
   color: white;
   z-index: 100;
-  width: 100%;
+  width: fit-content;
   @media (width >= 600px) {
     margin-top: 100vh;
     border-radius: 16px;
   }
+}
+
+.styledMap{
+  width: 400px;
 }
