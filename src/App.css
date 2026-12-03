@@ -1,0 +1,106 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px 16px 16px;
+  align-items: center;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.navBar {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  position: fixed;
+  z-index: 200;
+  flex-wrap: wrap;
+  padding: 16px;
+  background-color: #009667;
+  width: 100%;
+  justify-content: center;
+}
+
+.navButton {
+  white-space: nowrap;
+  cursor: pointer;
+  color: white;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 300px;
+  margin-top: 40px;
+
+  @media (width >= 600px) {
+    flex-direction: row;
+    gap: 40px;
+    width: 80%;
+    align-items: start;
+    position: fixed;
+
+    animation: fadeOut;
+    animation-timeline: scroll();
+  }
+}
+
+.heroCol {
+  width: 100%;
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+
+  @media (width >= 600px) {
+    margin-top: 100px;
+  }
+}
+
+img {
+  width: 100%;
+}
+
+.discoContainer {
+  flex: 1 1 200px;
+  margin-top: 70px;
+  position: relative;
+  height: fit-content;
+}
+
+.discoBall {
+  position: relative;
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+}
+
+.scheduleSection {
+  background-color: #009667;
+  border-radius: 0px;
+  padding: 20px;
+  color: white;
+  z-index: 100;
+  width: 100%;
+  @media (width >= 600px) {
+    margin-top: 100vh;
+    border-radius: 16px;
+  }
+}
