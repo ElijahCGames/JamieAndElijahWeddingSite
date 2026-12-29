@@ -2,12 +2,12 @@ import { useLayoutEffect, useState } from "react";
 import jandE from "./assets/JandE.svg";
 import discoBall from "./assets/Disco.svg";
 import styledMap from "./assets/StyledMap.svg";
-import navButton from "./assets/NavButton.svg"
+import navButton from "./assets/NavButton.svg";
 import "./App.css";
 
 function App() {
   const [headers, setHeaders] = useState([] as HTMLHeadingElement[]);
-  const [showNav, setShowNav] = useState(false);
+  const [showNav, setShowNav] = useState(true);
 
   useLayoutEffect(() => {
     async function getHeaders() {
@@ -19,7 +19,7 @@ function App() {
   return (
     <div className="app">
       <button className="navOpenButton" onClick={() => setShowNav(!showNav)}>
-        <img src={navButton} className="navOpenButtonImage"/>
+        <img src={navButton} className="navOpenButtonImage" />
       </button>
       {showNav && (
         <nav className="navBar">
@@ -30,6 +30,7 @@ function App() {
                 top: 0,
                 behavior: "smooth",
               });
+              setShowNav(false);
             }}
           >
             Home
