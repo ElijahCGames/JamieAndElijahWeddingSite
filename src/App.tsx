@@ -1,11 +1,13 @@
 import { useLayoutEffect, useState } from "react";
 import jandE from "./assets/JandE.svg";
-import discoBall from "./assets/DiscoBall.svg";
+import discoBall from "./assets/Disco.svg";
 import styledMap from "./assets/StyledMap.svg";
+import navButton from "./assets/NavButton.svg"
 import "./App.css";
 
 function App() {
   const [headers, setHeaders] = useState([] as HTMLHeadingElement[]);
+  const [showNav, setShowNav] = useState(false);
 
   useLayoutEffect(() => {
     async function getHeaders() {
@@ -16,32 +18,38 @@ function App() {
 
   return (
     <div className="app">
-      <nav className="navBar">
-        <p
-          className="navButton"
-          onClick={() => {
-            scrollTo({
-              top: 0,
-              behavior: "smooth",
-            });
-          }}
-        >
-          Home
-        </p>
-        {headers.map((header: HTMLHeadElement) => (
+      <button className="navOpenButton" onClick={() => setShowNav(!showNav)}>
+        <img src={navButton} className="navOpenButtonImage"/>
+      </button>
+      {showNav && (
+        <nav className="navBar">
           <p
             className="navButton"
             onClick={() => {
-              header.scrollIntoView({
+              scrollTo({
+                top: 0,
                 behavior: "smooth",
-                block: "center",
               });
             }}
           >
-            {header.textContent}
+            Home
           </p>
-        ))}
-      </nav>
+          {headers.map((header: HTMLHeadElement) => (
+            <p
+              className="navButton"
+              onClick={() => {
+                header.scrollIntoView({
+                  behavior: "smooth",
+                  block: "center",
+                });
+                setShowNav(false);
+              }}
+            >
+              {header.textContent}
+            </p>
+          ))}
+        </nav>
+      )}
       <div className="hero">
         <div className="discoContainer">
           <img src={discoBall} className="discoBall" />
@@ -84,7 +92,7 @@ function App() {
               originally built as a Vaudeville house and movie theater.
             </p>
           </div>
-          <img src={styledMap} className="styledMap"/>
+          <img src={styledMap} className="styledMap" />
         </div>
         <div>
           <p>

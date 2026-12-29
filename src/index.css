@@ -1,7 +1,7 @@
 :root {
   --text: #ffffff;
   --text-h: #08060d;
-  --bg: #fff;
+  --bg: #FFB0A5;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
@@ -34,7 +34,7 @@
   :root {
     --text: #ffffff;
     --text-h: #f3f4f6;
-    --bg: #003E34;
+    --bg: #FFB0A5;
     --border: #2e303a;
     --code-bg: #003E34;
     --accent: #c084fc;

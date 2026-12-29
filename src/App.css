@@ -13,7 +13,7 @@
   40% {
     opacity: 0;
   }
-  100%{
+  100% {
     opacity: 0;
   }
 }
@@ -39,6 +39,20 @@
   &:hover {
     text-decoration: underline;
   }
+}
+
+.navOpenButton {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  background-color: transparent;
+  border: none;
+  z-index: 1000;
+}
+
+.navOpenButtonImage {
+  width: 30px;
+  height: 30px;
 }
 
 .hero {
@@ -71,8 +85,8 @@
     margin-top: 100px;
   }
 
-  h1{
-    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  h1 {
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   }
 }
 
@@ -112,6 +126,6 @@ img {
   }
 }
 
-.styledMap{
+.styledMap {
   width: 400px;
 }
